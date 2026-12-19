@@ -6,7 +6,6 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:go_router/go_router.dart';
 import 'package:settla/app_shared_widget/app_button.dart';
 import 'package:settla/app_shared_widget/text_field_builder.dart';
-import 'package:settla/config/colors.dart';
 
 class LoginScreen extends HookWidget {
   LoginScreen({super.key});
@@ -15,7 +14,8 @@ class LoginScreen extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final textTheme = theme.textTheme;
 
     final isPasswordObsure = useState<bool>(true);
 
@@ -60,7 +60,7 @@ class LoginScreen extends HookWidget {
                           isPasswordObsure.value
                               ? Icons.visibility_off_outlined
                               : Icons.visibility_outlined,
-                          color: AppColors.thickerGrey,
+                          color: theme.colorScheme.outline,
                           size: 20.sp,
                         ),
                       ),
@@ -70,11 +70,11 @@ class LoginScreen extends HookWidget {
                     AppButton(
                       onPressed: () {
                         if (_formKey.currentState!.validate()) {
-                          print('form is valid');
+                          context.goNamed('home');
                         }
                       },
                       child: Text(
-                        'Create account',
+                        'Login',
                         style: TextStyle(color: Colors.white),
                       ),
                     ),
@@ -93,7 +93,7 @@ class LoginScreen extends HookWidget {
                             style: textTheme.bodyMedium!.copyWith(
                               fontWeight: FontWeight.w500,
 
-                              color: AppColors.primaryColor,
+                              color: theme.colorScheme.primary,
                             ),
                           ),
                         ],

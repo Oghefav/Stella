@@ -6,7 +6,8 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:go_router/go_router.dart';
 import 'package:settla/app_shared_widget/app_button.dart';
 import 'package:settla/app_shared_widget/text_field_builder.dart';
-import 'package:settla/config/colors.dart';
+import 'package:settla/config/theme/colors.dart';
+import 'package:settla/config/theme/theme_extension.dart';
 
 class SignUpScreen extends HookWidget {
   SignUpScreen({super.key});
@@ -15,7 +16,8 @@ class SignUpScreen extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final textTheme = theme.textTheme;
 
     final isPasswordObsure = useState<bool>(true);
     final isConfirmPasswordObsure = useState<bool>(true);
@@ -67,7 +69,7 @@ class SignUpScreen extends HookWidget {
                           isPasswordObsure.value
                               ? Icons.visibility_off_outlined
                               : Icons.visibility_outlined,
-                          color: AppColors.thickerGrey,
+                          color: theme.colorScheme.outline,
                           size: 20.sp,
                         ),
                       ),
@@ -80,7 +82,7 @@ class SignUpScreen extends HookWidget {
                         Text('Confirm password', style: textTheme.titleMedium),
                         Text(
                           '(Optional)',
-                          style: TextStyle(color: AppColors.thickerGrey),
+                          style: TextStyle(color: Theme.of(context).extension<AppThemeExtension>()!.muted),
                         ),
                       ],
                     ),
@@ -93,7 +95,7 @@ class SignUpScreen extends HookWidget {
                           isConfirmPasswordObsure.value
                               ? Icons.visibility_off_outlined
                               : Icons.visibility_outlined,
-                          color: AppColors.thickerGrey,
+                          color: theme.colorScheme.outline,
                           size: 20.sp,
                         ),
                       ),
@@ -128,7 +130,7 @@ class SignUpScreen extends HookWidget {
                             style: textTheme.bodyMedium!.copyWith(
                               fontWeight: FontWeight.w500,
 
-                              color: AppColors.primaryColor,
+                              color: theme.colorScheme.primary,
                             ),
                           ),
                         ],

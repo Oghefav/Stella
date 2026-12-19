@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:settla/config/routes/app_route.dart';
-import 'package:settla/config/theme.dart';
+import 'package:settla/config/theme/theme.dart';
 
 void main() {
   runApp(const MyApp());
@@ -22,7 +22,8 @@ class MyApp extends StatelessWidget {
         return MaterialApp.router(
           title: 'Stella',
           debugShowCheckedModeBanner: false,
-          theme: AppTheme.themeData,
+          theme: AppTheme.lightThemeData,
+          darkTheme: AppTheme.darkThemeData,
           routerConfig: routers,
         );
       }

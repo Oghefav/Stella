@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:settla/config/colors.dart';
+import 'package:settla/config/theme/colors.dart';
 
 class AppButton extends StatefulWidget {
   final VoidCallback onPressed;
@@ -27,7 +27,7 @@ class _AppButtonState extends State<AppButton> {
         style: ElevatedButton.styleFrom(
           padding: EdgeInsets.symmetric(vertical: 10.h),
           minimumSize: Size(double.infinity, 15.h),
-          backgroundColor: AppColors.primaryColor,
+          backgroundColor: Theme.of(context).colorScheme.primary,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadiusGeometry.circular(5.r),
           ),

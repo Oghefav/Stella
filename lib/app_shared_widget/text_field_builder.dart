@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:settla/config/theme/colors.dart';
 
 class TextFieldBuilder extends StatelessWidget {
   final TextEditingController controller;
@@ -20,19 +21,23 @@ class TextFieldBuilder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (title != null) ...[
-          Text(title!, style: Theme.of(context).textTheme.titleMedium),
+          Text(title!, style: theme.textTheme.titleMedium),
           SizedBox(height: 3.h),
         ],
         TextFormField(
+          style: TextStyle(
+            color: AppColors.darkbg
+          ),
           validator: validator,
           controller: controller,
           obscureText: obscureText ?? false,
           decoration: InputDecoration(
-            fillColor: Colors.white,
+            fillColor: AppColors.neutral0,
             filled: true,
             suffixIcon: suffixIcon,
             hintText: hintText,
